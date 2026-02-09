@@ -67,24 +67,28 @@ function App() {
 
   // Add furniture to floor plan
   const addFurniture = useCallback((item, x, y) => {
+    // Default to center of floor if no coordinates provided
+    const defaultX = x !== undefined ? x : floorSettings.width / 2;
+    const defaultY = y !== undefined ? y : floorSettings.height / 2;
+    
     const newItem = {
       id: `furn-${Date.now()}-${Math.random().toString(36).substr(2, 6)}`,
       furnitureId: item.id,
       name: item.name,
-      x: x,
-      y: y,
+      x: defaultX,
+      y: defaultY,
       z: 0,
       rotation: 0,
       width: item.width,
       height: item.height,
       depth: item.depth,
-      color: item.color,
+      color: item.color || '#8B7355',
       icon: item.icon,
     };
     setFurniture(prev => [...prev, newItem]);
     setSelectedItem(newItem);
     setActiveTool('select');
-  }, []);
+  }, [floorSettings.width, floorSettings.height]);
 
   // Update furniture item
   const updateFurniture = useCallback((id, updates) => {
@@ -235,6 +239,7 @@ function App() {
               wallSettings={wallSettings}
               floorColor={floorColor}
               updateFurniture={updateFurniture}
+              addFurniture={addFurniture}
             />
           )}
         </div>

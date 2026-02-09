@@ -1062,14 +1062,41 @@ function Scene({ walls, furniture, selectedItem, setSelectedItem, floorSettings,
 }
 
 // ===== Main Canvas3D =====
-function Canvas3D({ walls, furniture, selectedItem, setSelectedItem, floorSettings, wallSettings, floorColor, updateFurniture }) {
+function Canvas3D({ walls, furniture, selectedItem, setSelectedItem, floorSettings, wallSettings, floorColor, updateFurniture, addFurniture }) {
   const centerX = floorSettings.width / 2;
   const centerZ = floorSettings.height / 2;
   const maxDim = Math.max(floorSettings.width, floorSettings.height);
   const orbitRef = useRef();
 
+  // Handle drop events for furniture
+  const handleDrop = useCallback((e) => {
+    e.preventDefault();
+    if (!addFurniture) return;
+    
+    try {
+      const data = e.dataTransfer.getData('application/json');
+      if (data) {
+        const item = JSON.parse(data);
+        // Add furniture at center of floor when dropped
+        addFurniture(item);
+      }
+    } catch (err) {
+      console.error('Error handling drop:', err);
+    }
+  }, [addFurniture]);
+
+  const handleDragOver = useCallback((e) => {
+    e.preventDefault();
+    e.dataTransfer.dropEffect = 'copy';
+  }, []);
+
   return (
-    <div className="canvas-3d" style={{ width: '100%', height: '100%' }}>
+    <div 
+      className="canvas-3d" 
+      style={{ width: '100%', height: '100%' }}
+      onDrop={handleDrop}
+      onDragOver={handleDragOver}
+    >
       <Canvas
         shadows
         gl={{ antialias: true, toneMapping: THREE.ACESFilmicToneMapping, toneMappingExposure: 1.1 }}

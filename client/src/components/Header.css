@@ -1,0 +1,124 @@
+/* Container */
+.header-dark {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 60px;
+  background-color: #1e1e1e;
+  color: #ffffff;
+  padding: 0 20px;
+  border-bottom: 1px solid #000;
+  box-sizing: border-box;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  user-select: none;
+}
+
+/* --- Sections --- */
+.header-left, .header-center, .header-right {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+/* --- Logo --- */
+.logo-section {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  opacity: 0.9;
+}
+
+.logo-text {
+  font-weight: 700;
+  letter-spacing: 1px;
+  font-size: 14px;
+}
+
+/* --- Buttons (The "Tools" style) --- */
+.header-tool-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px; /* Space between icon and text */
+  padding: 4px 8px;
+  border-radius: 4px;
+  color: #a0a0a0;
+  transition: all 0.2s ease;
+  min-width: 45px;
+}
+
+/* Hover State */
+.header-tool-btn:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
+/* Active State (Selected Tool) */
+.header-tool-btn.active {
+  background-color: rgba(255, 255, 255, 0.15);
+  color: #ff9d00; /* Orange accent */
+}
+
+.header-tool-btn.active svg {
+  stroke: #ff9d00;
+}
+
+/* Danger State (Delete) */
+.header-tool-btn.danger:hover {
+  color: #ff4d4d;
+}
+
+/* Icons */
+.tool-icon {
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tool-label {
+  font-size: 10px;
+  font-weight: 500;
+}
+
+/* --- Dividers --- */
+.vertical-divider {
+  width: 1px;
+  height: 24px;
+  background-color: #333;
+}
+
+/* --- View Toggle (2D/3D) --- */
+.view-toggle-container {
+  display: flex;
+  background-color: #333;
+  border-radius: 6px;
+  padding: 2px;
+}
+
+.view-btn {
+  background: none;
+  border: none;
+  color: #888;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: all 0.2s;
+}
+
+.view-btn:hover {
+  color: #fff;
+}
+
+.view-btn.active {
+  background-color: #555;
+  color: #fff;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+}

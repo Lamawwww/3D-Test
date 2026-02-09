@@ -427,10 +427,10 @@ body {
   justify-content: space-between;
   padding: 0 16px;
   height: 28px;
-  background: #1a1d27;
+  background: #0c0c0c;
   border-top: 1px solid #2a2d3a;
   font-size: 11px;
-  color: #5a5d6e;
+  color: #dfdfe0;
   flex-shrink: 0;
 }
 
@@ -476,11 +476,11 @@ body {
   position: absolute;
   top: 12px;
   left: 12px;
-  background: rgba(26, 29, 39, 0.9);
+  background: rgba(15, 15, 15, 0.9);
   padding: 6px 12px;
   border-radius: 6px;
   font-size: 11px;
-  color: #5a5d6e;
+  color: #d5d5da;
   z-index: 10;
   backdrop-filter: blur(8px);
 }
